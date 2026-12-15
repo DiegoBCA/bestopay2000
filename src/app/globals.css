@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+
+  /* Superficies (Escala de grises neutra) */
+  --bg-canvas: #FAFAFA;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F4F4F5;
+  --border-subtle: #E4E4E7;
+
+  /* Tinta y acciones principales */
+  --text-primary: #09090B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --brand-primary: #09090B;
+  --brand-hover: #27272A;
+
+  /* Semáforo estricto de estados */
+  --status-open: #DC2626;
+  --status-open-bg: #FEF2F2;
+  --status-partial: #A16207;
+  --status-partial-border: #EAB308;
+  --status-partial-bg: #FEFCE8;
+  --status-paid: #15803D;
+  --status-paid-border: #16A34A;
+  --status-paid-bg: #F0FDF4;
+
+  /* Curvas y duraciones estándar */
+  --ease-out-strong: cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-jakarta), var(--font-dm-sans), system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  :where(a, button, input, select, textarea, [role='button']):focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+  }
+}
+
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes bp-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bp-modal-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bp-sheet-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-bp-fade {
+  animation: bp-fade-in 180ms var(--ease-out-strong) both;
+}
+
+.animate-bp-modal {
+  animation: bp-modal-enter 180ms var(--ease-out-strong) both;
+}
+
+.animate-bp-sheet {
+  animation: bp-sheet-enter 200ms var(--ease-out-strong) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bp-fade,
+  .animate-bp-modal,
+  .animate-bp-sheet {
+    animation: bp-fade-in 120ms ease both;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
