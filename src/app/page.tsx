@@ -1,40 +1,35 @@
 import Link from 'next/link';
 import {
   ArrowRight,
-  Camera,
+  Check,
+  CheckCircle2,
   Github,
-  Layers,
   LayoutGrid,
+  QrCode,
   ReceiptText,
-  ShieldCheck,
-  Smartphone,
-  Zap,
 } from 'lucide-react';
 
 import { Badge } from '@/components/ui';
 
 const GITHUB_REPO_URL = 'https://github.com/DiegoBCA/bestopay';
 
-const PREVIEW_TABLES = [
+const DESKTOP_PREVIEW_ROWS = [
   {
-    name: 'Mesa 4',
-    detail: '4 platillos',
+    table: 'Mesa 4',
     status: 'open' as const,
     label: 'Abierta',
     amount: '$8.00',
     accentClass: 'border-l-4 border-l-[#DC2626]',
   },
   {
-    name: 'Mesa 7',
-    detail: '2 de 4 pagados',
+    table: 'Mesa 7',
     status: 'partial' as const,
     label: 'En proceso',
     amount: '$145.00',
     accentClass: 'border-l-4 border-l-[#EAB308]',
   },
   {
-    name: 'Mesa 2',
-    detail: 'Cuenta liquidada',
+    table: 'Mesa 2',
     status: 'paid' as const,
     label: 'Pagada',
     amount: '$0.00',
@@ -42,55 +37,22 @@ const PREVIEW_TABLES = [
   },
 ];
 
-const WHY_BESTOPAY_ITEMS = [
-  {
-    title: 'De comanda en papel a cuenta digital',
-    description:
-      'Toma fotografía a cualquier ticket o nota y carga cada platillo con su precio sin cambiar tu punto de venta actual.',
-    icon: Camera,
-  },
-  {
-    title: 'División sin dolores de cabeza',
-    description:
-      'Paga por platillo, divide un platillo compartido al centro entre varios o parte la cuenta total en partes iguales.',
-    icon: Layers,
-  },
-  {
-    title: 'Mesas que rotan más rápido',
-    description:
-      'Los comensales pagan al instante desde su celular con QR o notificación bancaria sin esperar al mesero ni la terminal.',
-    icon: Zap,
-  },
-  {
-    title: 'Control total para tu equipo',
-    description:
-      'Semáforo en tiempo real, bloqueo automático contra cobros duplicados, alertas al mesero y registro de efectivo en doble toque.',
-    icon: ShieldCheck,
-  },
+const PHONE_PREVIEW_ITEMS = [
+  { name: 'Tacos al Pastor', price: '$2.00', checked: true },
+  { name: 'Horchata', price: '$1.00', checked: true },
+  { name: 'Guacamole', price: '$3.00', checked: false },
 ];
 
-const THREE_STEPS = [
-  {
-    number: '01',
-    title: 'Sube la comanda',
-    description:
-      'Agrega platillos en un clic o escanea una foto del ticket desde el panel.',
-    icon: ReceiptText,
-  },
-  {
-    number: '02',
-    title: 'Cada quien paga su parte',
-    description:
-      'El comensal abre su mesa sin descargar apps, elige sus platillos, suma propina y autoriza desde su banco.',
-    icon: Smartphone,
-  },
-  {
-    number: '03',
-    title: 'Mesa cerrada en vivo',
-    description:
-      'Al confirmarse el pago vía CoDi y el API de pey, se genera el recibo y el tablero cambia a verde automáticamente.',
-    icon: LayoutGrid,
-  },
+const KEY_FIGURES = [
+  { value: '0%', label: 'Comisión por cobro' },
+  { value: '< 3 s', label: 'Confirmación en vivo' },
+  { value: '1 foto', label: 'Para cargar la comanda' },
+];
+
+const EXTRACTED_PREVIEW_ITEMS = [
+  { name: 'Tacos al Pastor', price: '$2.00' },
+  { name: 'Guacamole', price: '$3.00' },
+  { name: 'Horchata', price: '$1.00' },
 ];
 
 export default function HomePage() {
@@ -140,23 +102,18 @@ export default function HomePage() {
           aria-labelledby="hero-heading"
           className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20"
         >
-          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="min-w-0 lg:col-span-7">
-              <p className="text-xs font-medium uppercase tracking-wider text-[#71717A]">
-                Cobro inteligente en mesa para restaurantes
-              </p>
-
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
+            <div className="min-w-0 lg:col-span-6">
               <h1
                 id="hero-heading"
-                className="mt-3 font-heading text-4xl font-bold tracking-tight text-[#09090B] sm:text-5xl leading-[1.1]"
+                className="font-heading text-4xl font-bold tracking-tight text-[#09090B] sm:text-5xl leading-[1.08]"
               >
-                Divide y cobra cualquier mesa en segundos, sin esperar la terminal
+                Divide y cobra cada mesa en segundos
               </h1>
 
-              <p className="mt-5 max-w-xl text-base text-[#52525B] sm:text-lg leading-relaxed">
-                BestoPay convierte una foto de tu comanda en una cuenta interactiva en
-                la mesa. Cada comensal elige lo que consumió y liquida directo desde su
-                celular, mientras tu equipo ve cada mesa cerrarse en tiempo real.
+              <p className="mt-4 max-w-lg text-base text-[#52525B] sm:text-lg leading-relaxed">
+                De una foto de la comanda al pago confirmado directo en tu banco, sin
+                esperar la terminal.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -188,46 +145,101 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="min-w-0 lg:col-span-5">
-              <div className="overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
-                <div className="border-b border-[#E4E4E7] px-5 py-4">
-                  <h2 className="font-heading text-base font-semibold tracking-tight text-[#09090B]">
-                    Estado de mesas en vivo
-                  </h2>
-                  <p className="mt-1 text-xs text-[#52525B]">
-                    Sincronización instantánea con cada pago
-                  </p>
+            <div className="min-w-0 lg:col-span-6" aria-hidden="true">
+              <div className="relative sm:pb-16">
+                <div className="overflow-hidden rounded-xl border border-[#E4E4E7] bg-white sm:mr-14">
+                  <div className="flex items-center justify-between border-b border-[#E4E4E7] bg-[#F4F4F5] px-4 py-2.5">
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#D4D4D8]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#D4D4D8]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#D4D4D8]" />
+                    </div>
+                    <span className="text-xs font-medium text-[#52525B]">
+                      Panel de mesas
+                    </span>
+                    <span className="w-9" />
+                  </div>
+
+                  <div className="flex items-center justify-between border-b border-[#E4E4E7] bg-[#FAFAFA] px-4 py-3">
+                    <span className="text-xs font-medium text-[#52525B]">
+                      Ahorro en comisiones hoy
+                    </span>
+                    <span className="font-mono tabular-nums text-sm font-bold text-[#09090B]">
+                      $4,620.00
+                    </span>
+                  </div>
+
+                  <ul className="divide-y divide-[#E4E4E7]">
+                    {DESKTOP_PREVIEW_ROWS.map((row) => (
+                      <li
+                        key={row.table}
+                        className={`flex items-center justify-between gap-2 px-4 py-3.5 ${row.accentClass}`}
+                      >
+                        <span className="font-heading text-sm font-semibold text-[#09090B]">
+                          {row.table}
+                        </span>
+                        <div className="flex items-center gap-2.5">
+                          <Badge variant={row.status} showDot>
+                            {row.label}
+                          </Badge>
+                          <span className="w-16 text-right font-mono tabular-nums text-sm font-semibold text-[#09090B]">
+                            {row.amount}
+                          </span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <ul className="divide-y divide-[#E4E4E7]">
-                  {PREVIEW_TABLES.map((row) => (
-                    <li
-                      key={row.name}
-                      className={`flex items-center justify-between gap-3 px-5 py-4 ${row.accentClass}`}
-                    >
-                      <div className="min-w-0">
-                        <p className="font-heading text-sm font-semibold text-[#09090B]">
-                          {row.name}
-                        </p>
-                        <p className="mt-0.5 text-xs text-[#52525B]">{row.detail}</p>
-                      </div>
+                <div className="mt-5 mx-auto w-full max-w-[264px] rounded-[28px] border-2 border-[#09090B] bg-white p-3.5 shadow-xl sm:mt-0 sm:mx-0 sm:w-[248px] sm:absolute sm:bottom-0 sm:right-0">
+                  <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#E4E4E7]" />
 
-                      <div className="flex shrink-0 items-center gap-3">
-                        <Badge variant={row.status} showDot>
-                          {row.label}
-                        </Badge>
-                        <span className="w-16 text-right font-mono tabular-nums text-sm font-semibold text-[#09090B]">
-                          {row.amount}
+                  <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-2.5">
+                    <span className="font-heading text-sm font-bold text-[#09090B]">
+                      Mesa 4
+                    </span>
+                    <span className="font-mono tabular-nums text-xs font-medium text-[#52525B]">
+                      2 elegidos
+                    </span>
+                  </div>
+
+                  <ul className="divide-y divide-[#E4E4E7]">
+                    {PHONE_PREVIEW_ITEMS.map((item) => (
+                      <li
+                        key={item.name}
+                        className="flex items-center justify-between gap-2 py-2.5 text-xs"
+                      >
+                        <span className="flex min-w-0 items-center gap-2">
+                          <span
+                            className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
+                              item.checked
+                                ? 'border-[#09090B] bg-[#09090B] text-white'
+                                : 'border-[#D4D4D8] bg-white text-transparent'
+                            }`}
+                          >
+                            <Check className="h-3 w-3" strokeWidth={2} />
+                          </span>
+                          <span className="truncate font-medium text-[#09090B]">
+                            {item.name}
+                          </span>
                         </span>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+                        <span className="shrink-0 font-mono tabular-nums font-semibold text-[#09090B]">
+                          {item.price}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
 
-                <div className="border-t border-[#E4E4E7] bg-[#FAFAFA] px-5 py-3.5">
-                  <p className="text-xs text-[#52525B]">
-                    Ahorro acumulado hoy sin comisiones de terminal
-                  </p>
+                  <div className="mt-2 flex items-center justify-between rounded-lg bg-[#F4F4F5] px-3 py-2">
+                    <span className="text-xs font-medium text-[#52525B]">
+                      QR bancario listo
+                    </span>
+                    <QrCode className="h-5 w-5 text-[#09090B]" strokeWidth={1.75} />
+                  </div>
+
+                  <div className="mt-2.5 flex min-h-[40px] items-center justify-center rounded-lg bg-[#09090B] px-3 text-xs font-semibold text-white">
+                    <span className="font-mono tabular-nums">Pagar $3.00</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -235,83 +247,171 @@ export default function HomePage() {
         </section>
 
         <section
-          aria-labelledby="why-bestopay-heading"
-          className="mx-auto max-w-6xl px-4 pb-16 sm:px-6"
+          aria-label="Cifras clave"
+          className="border-y border-[#E4E4E7] bg-white"
         >
-          <div className="max-w-2xl">
-            <h2
-              id="why-bestopay-heading"
-              className="font-heading text-2xl font-bold tracking-tight text-[#09090B] sm:text-3xl"
-            >
-              Por qué BestoPay
-            </h2>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {WHY_BESTOPAY_ITEMS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <article
-                  key={item.title}
-                  className="rounded-xl border border-[#E4E4E7] bg-white p-6"
-                >
-                  <div className="flex items-start gap-4">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F4F4F5] text-[#09090B]">
-                      <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0">
-                      <h3 className="font-heading text-base font-semibold tracking-tight text-[#09090B]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm text-[#52525B] leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
+          <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-[#E4E4E7] px-4 sm:px-6 md:grid-cols-3 md:divide-x md:divide-y-0">
+            {KEY_FIGURES.map((figure) => (
+              <div
+                key={figure.value}
+                className="flex items-baseline justify-between gap-4 py-6 md:block md:px-6 md:first:pl-0 md:last:pr-0"
+              >
+                <p className="font-mono tabular-nums text-3xl font-bold tracking-tight text-[#09090B] sm:text-4xl">
+                  {figure.value}
+                </p>
+                <p className="mt-1.5 text-sm font-medium text-[#52525B]">
+                  {figure.label}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
 
         <section
-          aria-labelledby="how-it-works-heading"
-          className="mx-auto max-w-6xl px-4 pb-16 sm:px-6"
+          aria-labelledby="bento-heading"
+          className="mx-auto max-w-6xl px-4 py-16 sm:px-6"
         >
-          <div className="max-w-2xl">
-            <h2
-              id="how-it-works-heading"
-              className="font-heading text-2xl font-bold tracking-tight text-[#09090B] sm:text-3xl"
-            >
-              Cómo funciona en 3 pasos
-            </h2>
-          </div>
+          <h2
+            id="bento-heading"
+            className="font-heading text-2xl font-bold tracking-tight text-[#09090B] sm:text-3xl"
+          >
+            Ventajas de un vistazo
+          </h2>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {THREE_STEPS.map((step) => {
-              const Icon = step.icon;
-              return (
-                <article
-                  key={step.number}
-                  className="rounded-xl border border-[#E4E4E7] bg-white p-6"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono tabular-nums text-xs font-semibold uppercase tracking-wider text-[#71717A]">
-                      {step.number}
+          <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <article className="flex flex-col overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
+              <div
+                className="flex min-h-[210px] items-center justify-center gap-3 border-b border-[#E4E4E7] bg-[#FAFAFA] p-5"
+                aria-hidden="true"
+              >
+                <div className="w-24 shrink-0 rounded-lg bg-white p-3">
+                  <ReceiptText className="h-5 w-5 text-[#52525B]" strokeWidth={1.75} />
+                  <div className="mt-2.5 space-y-1.5">
+                    <div className="h-1.5 w-full rounded bg-[#E4E4E7]" />
+                    <div className="h-1.5 w-4/5 rounded bg-[#E4E4E7]" />
+                    <div className="h-1.5 w-3/5 rounded bg-[#E4E4E7]" />
+                  </div>
+                </div>
+
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#71717A]" strokeWidth={1.75} />
+
+                <div className="min-w-0 flex-1 rounded-lg bg-white px-3 py-1 divide-y divide-[#E4E4E7]">
+                  {EXTRACTED_PREVIEW_ITEMS.map((item) => (
+                    <div
+                      key={item.name}
+                      className="flex items-center justify-between gap-2 py-2 text-xs"
+                    >
+                      <span className="truncate font-medium text-[#09090B]">
+                        {item.name}
+                      </span>
+                      <span className="shrink-0 font-mono tabular-nums font-semibold text-[#09090B]">
+                        {item.price}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="p-5">
+                <h3 className="font-heading text-base font-semibold tracking-tight text-[#09090B]">
+                  Comanda digital al instante
+                </h3>
+                <p className="mt-1 text-sm text-[#52525B]">
+                  Toma foto al ticket y carga cada platillo sin cambiar tu POS.
+                </p>
+              </div>
+            </article>
+
+            <article className="flex flex-col overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
+              <div
+                className="flex min-h-[210px] flex-col justify-center gap-3 border-b border-[#E4E4E7] bg-[#FAFAFA] p-5"
+                aria-hidden="true"
+              >
+                <div className="grid grid-cols-2 gap-1 rounded-lg bg-[#F4F4F5] p-1 text-xs font-medium">
+                  <span className="rounded-md bg-white py-2 text-center text-[#09090B]">
+                    Por platillo
+                  </span>
+                  <span className="py-2 text-center text-[#52525B]">
+                    Partes iguales
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 font-mono tabular-nums text-xs font-semibold">
+                  <span className="rounded-lg bg-white py-2 text-center text-[#09090B]">
+                    ÷ 2
+                  </span>
+                  <span className="rounded-lg bg-[#09090B] py-2 text-center text-white">
+                    ÷ 3
+                  </span>
+                  <span className="rounded-lg bg-white py-2 text-center text-[#09090B]">
+                    ÷ 4
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between rounded-lg bg-white px-3 py-2.5 text-xs">
+                  <span className="font-medium text-[#09090B]">
+                    Guacamole al centro
+                  </span>
+                  <span className="font-mono tabular-nums font-semibold text-[#52525B]">
+                    $1.00 por persona
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-5">
+                <h3 className="font-heading text-base font-semibold tracking-tight text-[#09090B]">
+                  Cada quien paga lo suyo
+                </h3>
+                <p className="mt-1 text-sm text-[#52525B]">
+                  Divide platillos compartidos o parte la cuenta en segundos.
+                </p>
+              </div>
+            </article>
+
+            <article className="flex flex-col overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
+              <div
+                className="flex min-h-[210px] flex-col justify-center gap-3 border-b border-[#E4E4E7] bg-[#FAFAFA] p-5"
+                aria-hidden="true"
+              >
+                <div className="rounded-lg bg-white p-3.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#15803D]">
+                      <CheckCircle2
+                        className="h-4 w-4 text-[#16A34A] shrink-0"
+                        strokeWidth={1.75}
+                      />
+                      <span>Cuenta pagada</span>
                     </span>
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F4F4F5] text-[#09090B]">
-                      <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                    <span className="font-mono tabular-nums text-xs font-semibold text-[#09090B]">
+                      BP482910
                     </span>
                   </div>
-                  <h3 className="mt-4 font-heading text-lg font-semibold tracking-tight text-[#09090B]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-[#52525B] leading-relaxed">
-                    {step.description}
-                  </p>
-                </article>
-              );
-            })}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-1.5 rounded-lg bg-white px-3 py-2.5">
+                  <Badge variant="open" showDot>
+                    Abierta
+                  </Badge>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#71717A] shrink-0" strokeWidth={1.75} />
+                  <Badge variant="partial" showDot>
+                    En proceso
+                  </Badge>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#71717A] shrink-0" strokeWidth={1.75} />
+                  <Badge variant="paid" showDot>
+                    Pagada
+                  </Badge>
+                </div>
+              </div>
+
+              <div className="p-5">
+                <h3 className="font-heading text-base font-semibold tracking-tight text-[#09090B]">
+                  Control en tiempo real
+                </h3>
+                <p className="mt-1 text-sm text-[#52525B]">
+                  Cada pago confirmado vía CoDi y pey cierra la mesa automáticamente.
+                </p>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -320,18 +420,12 @@ export default function HomePage() {
           className="mx-auto max-w-6xl px-4 pb-16 sm:px-6"
         >
           <div className="flex flex-col justify-between gap-6 rounded-xl border border-[#E4E4E7] bg-white p-6 sm:p-10 lg:flex-row lg:items-center">
-            <div className="min-w-0">
-              <h2
-                id="cta-heading"
-                className="font-heading text-2xl font-bold tracking-tight text-[#09090B] sm:text-3xl"
-              >
-                Explora BestoPay en producción
-              </h2>
-              <p className="mt-2 max-w-xl text-sm text-[#52525B] sm:text-base">
-                Abre la cuenta de Mesa 4 como comensal o gestiona el semáforo completo
-                desde el panel de mesas.
-              </p>
-            </div>
+            <h2
+              id="cta-heading"
+              className="font-heading text-2xl font-bold tracking-tight text-[#09090B] sm:text-3xl"
+            >
+              Pruébalo ahora en vivo
+            </h2>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center shrink-0">
               <Link
@@ -357,7 +451,7 @@ export default function HomePage() {
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#E4E4E7] bg-[#F4F4F5] px-4 py-3 text-sm font-medium text-[#09090B] transition-[background-color,transform] duration-120 ease-out active:scale-[0.98] motion-reduce:active:scale-100 [@media(hover:hover)]:hover:bg-[#E4E4E7]"
               >
                 <Github className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                <span>Ver código en GitHub</span>
+                <span>GitHub</span>
               </a>
             </div>
           </div>
@@ -366,7 +460,7 @@ export default function HomePage() {
 
       <footer className="border-t border-[#E4E4E7] bg-[#FAFAFA]">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-4 py-6 text-xs text-[#71717A] sm:flex-row sm:items-center sm:px-6">
-          <p>BestoPay · Pagos directos en mesa integrados con CoDi mediante el API de pey</p>
+          <p>BestoPay · Pagos en mesa integrados con CoDi mediante el API de pey</p>
           <a
             href={GITHUB_REPO_URL}
             target="_blank"
