@@ -279,7 +279,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       );
     }
 
-    const expiresAt = new Date(Date.now() + 120 * 1000).toISOString();
+    const expiresAt = new Date(Date.now() + 360 * 1000).toISOString();
     let numRef = generateNumRef();
     let insertedPaymentRow: Record<string, unknown> | null = null;
 
@@ -385,7 +385,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         const qrResult = await createCodiQrCharge({
           amount: totalAmount,
           concept,
-          expiration: 120,
+          expiration: 360,
           numRef,
         });
         peyCodiId = qrResult.peyCodiId;
@@ -396,7 +396,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
           phoneNumber: normalizedPhone,
           amount: totalAmount,
           concept,
-          expiration: 120,
+          expiration: 360,
           numRef,
         });
         peyCodiId = pushResult.peyCodiId;

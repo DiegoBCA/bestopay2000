@@ -14,6 +14,7 @@ export const peyWebhookPayloadSchema = z.object({
   type: z.string(),
   transactionId: z.string().min(1),
   codiQrId: z.string().optional(),
+  codiPnId: z.string().optional(),
   numRef: z
     .union([z.string(), z.number()])
     .transform((v) => String(v))

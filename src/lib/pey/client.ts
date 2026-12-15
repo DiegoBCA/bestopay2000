@@ -14,7 +14,7 @@ import type {
 } from '@/types/domain';
 
 const DEFAULT_PEY_BASE_URL = 'https://api.pey.mx';
-const RESERVATION_TTL_SECONDS = 120;
+const RESERVATION_TTL_SECONDS = 360;
 
 export class PeyApiError extends Error {
   readonly statusCode: number;
@@ -202,7 +202,8 @@ export async function createCodiQrCharge({
   const payload = await parseResponseJsonSafely(response);
   if (!response.ok) {
     const errorMsg =
-      pickString(payload, ['message', 'error']) ??
+      pickString(payload, ['message', 'error', 'detail']) ??
+      (Object.keys(payload).length > 0 ? JSON.stringify(payload) : null) ??
       'No se pudo generar el cobro QR.';
     throw new PeyApiError(errorMsg.replace(/[-–—]/g, ' '), response.status);
   }
@@ -254,7 +255,8 @@ export async function createCodiPushCharge({
   const payload = await parseResponseJsonSafely(response);
   if (!response.ok) {
     const errorMsg =
-      pickString(payload, ['message', 'error']) ??
+      pickString(payload, ['message', 'error', 'detail']) ??
+      (Object.keys(payload).length > 0 ? JSON.stringify(payload) : null) ??
       'No se pudo enviar la notificación de cobro.';
     throw new PeyApiError(errorMsg.replace(/[-–—]/g, ' '), response.status);
   }
