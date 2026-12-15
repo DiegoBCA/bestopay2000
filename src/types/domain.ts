@@ -67,7 +67,8 @@ export interface ScanTicketResponse {
 
 export interface CreatePaymentRequest {
   tableId: string;
-  itemIds: string[];
+  itemIds?: string[];
+  equalParts?: number;
   tipAmount: number;
   method: Extract<PaymentMethod, 'codi_qr' | 'codi_push'>;
   payerName?: string;
