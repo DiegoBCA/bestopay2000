@@ -128,15 +128,21 @@ export function PaymentSheet({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [open, isSubmitting, onClose]);
 
+  const effectiveExpiresAt =
+    codiPayload?.expiresAt ??
+    (activePayment?.status === 'pending'
+      ? new Date(Date.parse(activePayment.created_at) + 360 * 1000).toISOString()
+      : null);
+
   useEffect(() => {
-    if (!open || !codiPayload?.expiresAt) {
+    if (!open || !effectiveExpiresAt) {
       return;
     }
     const interval = window.setInterval(() => {
       setNowMs(Date.now());
     }, 1000);
     return () => window.clearInterval(interval);
-  }, [open, codiPayload?.expiresAt]);
+  }, [open, effectiveExpiresAt]);
 
   const submitCharge = useCallback(
     async (method: PaymentTab) => {
@@ -238,13 +244,13 @@ export function PaymentSheet({
     return null;
   }
 
-  const secondsRemaining = codiPayload?.expiresAt
-    ? getSecondsRemaining(codiPayload.expiresAt, nowMs)
+  const secondsRemaining = effectiveExpiresAt
+    ? getSecondsRemaining(effectiveExpiresAt, nowMs)
     : 0;
   const hasPendingCharge =
     activePayment !== null && activePayment.status === 'pending';
   const isChargeExpired =
-    hasPendingCharge && codiPayload !== null && secondsRemaining <= 0;
+    hasPendingCharge && effectiveExpiresAt !== null && secondsRemaining <= 0;
 
   const normalizedQrImage = normalizeQrImageSrc(codiPayload?.qrImageBase64 ?? null);
   const qrStringValue = codiPayload?.qrString ?? null;
@@ -346,7 +352,7 @@ export function PaymentSheet({
               }
             }}
             aria-label="Cerrar panel de pago"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[#52525B] transition-colors duration-120 [@media(hover:hover)]:hover:bg-[#F4F4F5] [@media(hover:hover)]:hover:text-[#09090B]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[#52525B] transition-[background-color,color,transform] duration-120 ease-out active:scale-[0.98] motion-reduce:active:scale-100 [@media(hover:hover)]:hover:bg-[#F4F4F5] [@media(hover:hover)]:hover:text-[#09090B]"
           >
             <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
           </button>
@@ -363,7 +369,7 @@ export function PaymentSheet({
             aria-selected={activeTab === 'codi_push'}
             disabled={isSubmitting || (hasPendingCharge && !isChargeExpired && activeTab !== 'codi_push')}
             onClick={() => handleTabSwitch('codi_push')}
-            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium transition-[background-color,color,transform] duration-120 ease-out disabled:opacity-50 ${
+            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium transition-[background-color,color,transform] duration-120 ease-out active:scale-[0.98] motion-reduce:active:scale-100 disabled:opacity-50 ${
               activeTab === 'codi_push'
                 ? 'border border-[#E4E4E7] bg-white text-[#09090B]'
                 : 'text-[#52525B] [@media(hover:hover)]:hover:text-[#09090B]'
@@ -379,7 +385,7 @@ export function PaymentSheet({
             aria-selected={activeTab === 'codi_qr'}
             disabled={isSubmitting || (hasPendingCharge && !isChargeExpired && activeTab !== 'codi_qr')}
             onClick={() => handleTabSwitch('codi_qr')}
-            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium transition-[background-color,color,transform] duration-120 ease-out disabled:opacity-50 ${
+            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium transition-[background-color,color,transform] duration-120 ease-out active:scale-[0.98] motion-reduce:active:scale-100 disabled:opacity-50 ${
               activeTab === 'codi_qr'
                 ? 'border border-[#E4E4E7] bg-white text-[#09090B]'
                 : 'text-[#52525B] [@media(hover:hover)]:hover:text-[#09090B]'
@@ -402,7 +408,7 @@ export function PaymentSheet({
         {activeTab === 'codi_push' ? (
           hasPendingCharge && activePayment?.method === 'codi_push' ? (
             <div className="mt-5 space-y-4">
-              <div className="rounded-xl border border-[#E4E4E7] bg-white p-4">
+              <div className="rounded-xl bg-[#FAFAFA] p-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#09090B]">
                     <CheckCircle2
@@ -412,17 +418,21 @@ export function PaymentSheet({
                     />
                     <span>Solicitud enviada a tu celular</span>
                   </span>
-                  <span className="font-mono tabular-nums text-sm font-semibold text-[#09090B]">
+                  <span
+                    className={`font-mono tabular-nums text-sm font-semibold ${
+                      isChargeExpired ? 'text-[#DC2626]' : 'text-[#09090B]'
+                    }`}
+                  >
                     {formatCountdown(secondsRemaining)}
                   </span>
                 </div>
 
                 <p className="mt-2 text-sm text-[#52525B]">
-                  Abre la notificación de tu aplicación bancaria para autorizar el pago por{' '}
+                  Abre la notificación de tu aplicación bancaria y autoriza el pago por{' '}
                   <span className="font-mono tabular-nums font-medium text-[#09090B]">
                     {formatMXN(activePayment.total_amount)}
-                  </span>
-                  .
+                  </span>{' '}
+                  dentro de los 6 minutos de vigencia.
                 </p>
 
                 <div className="mt-4 divide-y divide-[#E4E4E7] border-t border-[#E4E4E7] text-sm">
@@ -518,15 +528,15 @@ export function PaymentSheet({
         ) : (
           <div className="mt-5">
             {isSubmitting && !codiPayload ? (
-              <div className="flex flex-col items-center rounded-xl border border-[#E4E4E7] bg-white p-6">
+              <div className="flex flex-col items-center rounded-xl bg-[#FAFAFA] p-6">
                 <div className="h-[220px] w-[220px] rounded-lg bg-[#F4F4F5] animate-pulse" />
                 <div className="mt-4 h-4 w-40 rounded bg-[#F4F4F5] animate-pulse" />
                 <div className="mt-2 h-3 w-52 rounded bg-[#F4F4F5] animate-pulse" />
               </div>
             ) : codiPayload && (normalizedQrImage || qrStringValue) ? (
               <div className="space-y-4">
-                <div className="flex flex-col items-center rounded-xl border border-[#E4E4E7] bg-white p-5">
-                  <div ref={qrCanvasWrapperRef} className="rounded-lg border border-[#E4E4E7] bg-white p-2">
+                <div className="flex flex-col items-center rounded-xl bg-[#FAFAFA] p-5">
+                  <div ref={qrCanvasWrapperRef} className="rounded-lg bg-white p-2">
                     {normalizedQrImage ? (
                       <img
                         src={normalizedQrImage}
@@ -543,6 +553,10 @@ export function PaymentSheet({
                       />
                     ) : null}
                   </div>
+
+                  <p className="mt-3 text-center text-xs text-[#52525B]">
+                    Guarda el código o escanéalo en tu app bancaria dentro de los 6 minutos de vigencia.
+                  </p>
 
                   <div className="mt-4 flex w-full items-center justify-between border-t border-[#E4E4E7] pt-3 text-sm">
                     <span className="text-[#52525B]">Vigencia del código</span>
@@ -592,7 +606,7 @@ export function PaymentSheet({
                 )}
               </div>
             ) : (
-              <div className="rounded-xl border border-[#E4E4E7] bg-white p-5 text-center">
+              <div className="rounded-xl bg-[#FAFAFA] p-5 text-center">
                 <p className="text-sm text-[#52525B]">
                   No pudimos mostrar el código QR en este momento.
                 </p>

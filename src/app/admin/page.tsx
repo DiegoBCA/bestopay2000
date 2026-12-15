@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Bell, Check, Plus } from 'lucide-react';
+import { AlertCircle, Bell, Check, Plus, RefreshCw } from 'lucide-react';
 import { toast } from 'sonner';
 
 import { Button } from '@/components/ui';
@@ -92,6 +92,15 @@ export default function AdminPage() {
 
   React.useEffect(() => {
     void fetchTables();
+  }, [fetchTables]);
+
+  React.useEffect(() => {
+    const interval = window.setInterval(() => {
+      if (!document.hidden) {
+        void fetchTables({ silent: true });
+      }
+    }, 4000);
+    return () => window.clearInterval(interval);
   }, [fetchTables]);
 
   React.useEffect(() => {
@@ -313,6 +322,36 @@ export default function AdminPage() {
           </Button>
         </form>
       </header>
+
+      {errorMessage && tables.length > 0 ? (
+        <div
+          role="alert"
+          className="bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+        >
+          <div className="flex items-center gap-2.5">
+            <AlertCircle
+              className="h-4 w-4 shrink-0"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            <span className="text-sm font-medium">{errorMessage}</span>
+          </div>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => void fetchTables()}
+            className="shrink-0 border-[#FECACA] text-[#DC2626]"
+          >
+            <RefreshCw
+              className="h-4 w-4 shrink-0"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            Reintentar
+          </Button>
+        </div>
+      ) : null}
 
       {alerts.length > 0 ? (
         <section aria-label="Alertas de mesas" className="space-y-2">

@@ -145,7 +145,7 @@ export function ItemSelectorList({
                     e.stopPropagation();
                     onSplitClick(item);
                   }}
-                  className="relative inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#F4F4F5] px-3 text-xs font-medium text-[#09090B] transition-[background-color,transform] duration-120 ease-out active:scale-[0.98] motion-reduce:active:scale-100 [@media(hover:hover)]:hover:bg-[#E4E4E7] before:content-[''] before:absolute before:-inset-y-1 before:inset-x-0"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[#F4F4F5] px-3.5 text-xs font-medium text-[#09090B] transition-[background-color,transform] duration-120 ease-out active:scale-[0.98] motion-reduce:active:scale-100 [@media(hover:hover)]:hover:bg-[#E4E4E7]"
                 >
                   <Users className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   <span>Dividir platillo</span>

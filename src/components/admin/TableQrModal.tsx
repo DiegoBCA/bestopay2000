@@ -116,7 +116,7 @@ export function TableQrModal({ table, onClose }: TableQrModalProps) {
 
         <div
           ref={qrContainerRef}
-          className="flex items-center justify-center rounded-xl border border-[#E4E4E7] bg-white p-5"
+          className="flex items-center justify-center rounded-xl bg-[#FAFAFA] p-5"
         >
           <QRCodeCanvas
             value={tableUrl}
@@ -159,7 +159,7 @@ export function TableQrModal({ table, onClose }: TableQrModalProps) {
 
           <Link
             href={`/mesa/${table.qr_slug}`}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#E4E4E7] bg-[#F4F4F5] px-4 py-2 text-sm font-medium text-[#09090B] min-h-[44px] transition-colors duration-120 ease-out [@media(hover:hover)]:hover:bg-[#E4E4E7]"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#E4E4E7] bg-[#F4F4F5] px-4 py-2 text-sm font-medium text-[#09090B] min-h-[44px] transition-[background-color,transform] duration-120 ease-out active:scale-[0.98] motion-reduce:active:scale-100 [@media(hover:hover)]:hover:bg-[#E4E4E7]"
           >
             <ExternalLink
               className="h-4 w-4 shrink-0"

@@ -159,7 +159,7 @@ export async function parseTicketImage({
   let rawResponseText: string | undefined;
   try {
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.5-flash-lite',
       contents: [
         { text: TICKET_EXTRACTION_PROMPT },
         {

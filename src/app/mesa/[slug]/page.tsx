@@ -75,6 +75,8 @@ export default function MesaDinerPage({
   const alertsChannelRef = useRef<RealtimeChannel | null>(null);
   const activePendingIdRef = useRef<string | null>(null);
   activePendingIdRef.current = activePendingPayment?.id ?? null;
+  const isPaymentSheetOpenRef = useRef<boolean>(false);
+  isPaymentSheetOpenRef.current = isPaymentSheetOpen;
 
   const fetchTable = useCallback(
     async (options?: { silent?: boolean }) => {
@@ -126,6 +128,11 @@ export default function MesaDinerPage({
         setSelectedItemIds((prev) => prev.filter((id) => availableIdSet.has(id)));
 
         const pendingId = activePendingIdRef.current;
+        const isSettledNow =
+          nextTable.status === 'paid' &&
+          nextTable.items.length > 0 &&
+          nextTable.remaining_total <= 0.005;
+
         if (pendingId) {
           const matchedPayment = nextTable.payments.find(
             (p) => p.id === pendingId
@@ -144,7 +151,30 @@ export default function MesaDinerPage({
           ) {
             setActivePendingPayment(null);
             toast.error('El cobro expiró. Intenta de nuevo.');
+          } else if (isSettledNow) {
+            const latestPaid = nextTable.payments.find(
+              (p) => p.status === 'paid'
+            );
+            setActivePendingPayment(null);
+            setIsPaymentSheetOpen(false);
+            setSelectedItemIds([]);
+            setTipAmount(0);
+            if (latestPaid) {
+              setConfirmedPayment(latestPaid);
+            }
+            toast.success('Cuenta liquidada');
           }
+        } else if (isSettledNow && isPaymentSheetOpenRef.current) {
+          const latestPaid = nextTable.payments.find(
+            (p) => p.status === 'paid'
+          );
+          setIsPaymentSheetOpen(false);
+          setSelectedItemIds([]);
+          setTipAmount(0);
+          if (latestPaid) {
+            setConfirmedPayment(latestPaid);
+          }
+          toast.success('Cuenta liquidada');
         }
       } catch {
         if (!silent) {
@@ -284,18 +314,28 @@ export default function MesaDinerPage({
     };
   }, [table?.id, table?.qr_slug]);
 
-  // Polling de respaldo cada 3000ms mientras PaymentSheet está abierto o hay un pago pendiente
+  const isTableFullySettledLive =
+    table !== null &&
+    table.status === 'paid' &&
+    table.items.length > 0 &&
+    table.remaining_total <= 0.005;
+
+  // Polling de respaldo cada 3000ms durante cobro activo o 5000ms mientras la mesa siga abierta
   useEffect(() => {
-    if (!isPaymentSheetOpen && activePendingPayment === null) {
+    const isActiveCheckout = isPaymentSheetOpen || activePendingPayment !== null;
+    if (!isActiveCheckout && (!table || isTableFullySettledLive)) {
       return;
     }
 
+    const intervalMs = isActiveCheckout ? 3000 : 5000;
     const interval = window.setInterval(() => {
-      void fetchTable({ silent: true });
-    }, 3000);
+      if (!document.hidden) {
+        void fetchTable({ silent: true });
+      }
+    }, intervalMs);
 
     return () => window.clearInterval(interval);
-  }, [isPaymentSheetOpen, activePendingPayment, fetchTable]);
+  }, [isPaymentSheetOpen, activePendingPayment, table, isTableFullySettledLive, fetchTable]);
 
   const availableItems = useMemo(() => {
     if (!table) {
@@ -350,7 +390,7 @@ export default function MesaDinerPage({
         return false;
       }
       const createdAtMs = Date.parse(p.created_at);
-      return Number.isNaN(createdAtMs) || nowMs - createdAtMs < 120 * 1000;
+      return Number.isNaN(createdAtMs) || nowMs - createdAtMs < 360 * 1000;
     });
     const pendingEqualSubtotal = roundCurrency(
       pendingEqualPayments.reduce((sum, p) => sum + p.subtotal_amount, 0)
@@ -469,7 +509,7 @@ export default function MesaDinerPage({
   // Estado cargando
   if (isLoading) {
     return (
-      <main className="mx-auto min-h-dvh max-w-md bg-[#FAFAFA] px-4 pt-6 pb-44">
+      <main className="mx-auto min-h-dvh max-w-md bg-[#FAFAFA] px-4 pt-6 pb-48">
         <div className="flex items-center justify-between">
           <div className="space-y-2">
             <div className="h-4 w-20 rounded bg-[#F4F4F5] animate-pulse" />
@@ -537,7 +577,7 @@ export default function MesaDinerPage({
 
   return (
     <div className="min-h-dvh bg-[#FAFAFA]">
-      <main className="mx-auto min-h-dvh max-w-md px-4 pt-6 pb-44">
+      <main className="mx-auto min-h-dvh max-w-md px-4 pt-6 pb-48">
         <header className="flex items-start justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-[#71717A]">

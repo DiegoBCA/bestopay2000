@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Camera, Loader2, Trash2 } from 'lucide-react';
+import { Camera, Loader2, Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 import { Button } from '@/components/ui';
@@ -29,6 +29,7 @@ export function TicketUploadButton({
   const [isScanning, setIsScanning] = React.useState(false);
   const [isAdding, setIsAdding] = React.useState(false);
   const [draftItems, setDraftItems] = React.useState<EditableTicketItem[]>([]);
+  const [scanNotice, setScanNotice] = React.useState<string | null>(null);
 
   async function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -43,6 +44,7 @@ export function TicketUploadButton({
     }
 
     setIsScanning(true);
+    setScanNotice(null);
     try {
       const formData = new FormData();
       formData.append('file', file);
@@ -62,6 +64,7 @@ export function TicketUploadButton({
         } catch {
           // Conserva el mensaje general
         }
+        setScanNotice(message);
         toast.error(message);
         return;
       }
@@ -72,7 +75,10 @@ export function TicketUploadButton({
         : [];
 
       if (extracted.length === 0) {
-        toast.info('No se detectaron platillos en la imagen');
+        const emptyMessage =
+          'No se encontraron platillos con precio legible. Toma una foto más nítida o agrégalos manualmente.';
+        setScanNotice(emptyMessage);
+        toast.info('Sin platillos legibles en la fotografía');
         return;
       }
 
@@ -85,7 +91,9 @@ export function TicketUploadButton({
       );
       toast.success(`Se detectaron ${extracted.length} platillos`);
     } catch {
-      toast.error('Sin conexión para escanear la comanda');
+      const offlineMessage = 'Sin conexión para escanear la comanda';
+      setScanNotice(offlineMessage);
+      toast.error(offlineMessage);
     } finally {
       setIsScanning(false);
       if (fileInputRef.current) {
@@ -102,6 +110,13 @@ export function TicketUploadButton({
 
   function handleRemoveItem(id: string) {
     setDraftItems((current) => current.filter((item) => item.id !== id));
+  }
+
+  function handleAddEmptyRow() {
+    setDraftItems((current) => [
+      ...current,
+      { id: `${Date.now()}_${current.length}`, name: '', price: '' },
+    ]);
   }
 
   async function handleConfirmAdd() {
@@ -158,7 +173,7 @@ export function TicketUploadButton({
   }
 
   return (
-    <div className={draftItems.length > 0 ? 'w-full space-y-3' : 'inline-flex'}>
+    <div className={draftItems.length > 0 || scanNotice ? 'w-full space-y-3' : 'inline-flex'}>
       <div>
         <input
           ref={fileInputRef}
@@ -199,6 +214,22 @@ export function TicketUploadButton({
           <span>{isScanning ? 'Escaneando comanda' : 'Escanear comanda'}</span>
         </label>
       </div>
+
+      {scanNotice && draftItems.length === 0 ? (
+        <div
+          role="status"
+          className="rounded-xl border border-[#EAB308] bg-[#FEFCE8] px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs font-medium text-[#A16207]"
+        >
+          <span>{scanNotice}</span>
+          <button
+            type="button"
+            onClick={() => setScanNotice(null)}
+            className="min-h-[44px] px-2 font-semibold underline underline-offset-2 shrink-0"
+          >
+            Entendido
+          </button>
+        </div>
+      ) : null}
 
       {draftItems.length > 0 ? (
         <div className="border-t border-[#E4E4E7] pt-4 space-y-3">
@@ -292,6 +323,16 @@ export function TicketUploadButton({
             <Button
               type="button"
               variant="secondary"
+              size="sm"
+              disabled={isAdding}
+              onClick={handleAddEmptyRow}
+            >
+              <Plus className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              Agregar renglón
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
               size="sm"
               disabled={isAdding}
               onClick={() => setDraftItems([])}

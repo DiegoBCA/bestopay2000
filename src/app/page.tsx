@@ -22,7 +22,7 @@ export default function HomePage() {
       >
         <Link
           href="/admin"
-          className="group flex items-center justify-between gap-4 p-5 sm:p-6 min-h-[76px] transition-colors duration-120 ease-out [@media(hover:hover)]:hover:bg-[#F4F4F5]"
+          className="group flex items-center justify-between gap-4 p-5 sm:p-6 min-h-[76px] transition-[background-color,transform] duration-120 ease-out active:scale-[0.99] motion-reduce:active:scale-100 [@media(hover:hover)]:hover:bg-[#F4F4F5]"
         >
           <div className="flex items-start gap-4 min-w-0">
             <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#09090B] text-white">
@@ -50,7 +50,7 @@ export default function HomePage() {
 
         <Link
           href="/mesa/mesa-4"
-          className="group flex items-center justify-between gap-4 p-5 sm:p-6 min-h-[76px] transition-colors duration-120 ease-out [@media(hover:hover)]:hover:bg-[#F4F4F5]"
+          className="group flex items-center justify-between gap-4 p-5 sm:p-6 min-h-[76px] transition-[background-color,transform] duration-120 ease-out active:scale-[0.99] motion-reduce:active:scale-100 [@media(hover:hover)]:hover:bg-[#F4F4F5]"
         >
           <div className="flex items-start gap-4 min-w-0">
             <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F4F4F5] text-[#09090B] border border-[#E4E4E7]">

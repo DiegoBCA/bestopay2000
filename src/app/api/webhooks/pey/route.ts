@@ -59,16 +59,17 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       paymentRow = byTransaction as Record<string, unknown>;
     }
 
-    if (!paymentRow && payload.codiQrId) {
+    const peyCodiId = payload.codiQrId ?? payload.codiPnId;
+    if (!paymentRow && peyCodiId) {
       const { data: byCodiId, error: codiLookupError } = await supabase
         .from('payments')
         .select('*')
-        .eq('pey_codi_id', payload.codiQrId)
+        .eq('pey_codi_id', peyCodiId)
         .maybeSingle();
 
       if (codiLookupError) {
         console.error(
-          'Error al buscar pago por codiQrId:',
+          'Error al buscar pago por peyCodiId:',
           codiLookupError.message
         );
         return NextResponse.json(
