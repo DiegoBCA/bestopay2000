@@ -5,9 +5,9 @@ import {
   Github,
   Layers,
   LayoutGrid,
-  Lock,
-  QrCode,
+  ReceiptText,
   ShieldCheck,
+  Smartphone,
   Zap,
 } from 'lucide-react';
 
@@ -42,72 +42,54 @@ const PREVIEW_TABLES = [
   },
 ];
 
-const METRICS = [
+const WHY_BESTOPAY_ITEMS = [
   {
-    value: '0%',
+    title: 'De comanda en papel a cuenta digital',
     description:
-      'Comisión por transacción frente a 3% o más en terminales bancarias',
-  },
-  {
-    value: 'En segundos',
-    description:
-      'Confirmación automática en pantalla mediante webhooks firmados',
-  },
-  {
-    value: 'Sin cambiar POS',
-    description:
-      'Escaneo de comandas en papel listo para operar el mismo día',
-  },
-];
-
-const HOW_IT_WORKS_STEPS = [
-  {
-    step: 'Paso 01',
-    title: 'Fotografía la comanda',
-    description:
-      'El mesero sube una foto del ticket y cada platillo se registra automáticamente con su precio individual.',
+      'Toma fotografía a cualquier ticket o nota y carga cada platillo con su precio sin cambiar tu punto de venta actual.',
     icon: Camera,
   },
   {
-    step: 'Paso 02',
-    title: 'Cada comensal elige lo suyo',
+    title: 'División sin dolores de cabeza',
     description:
-      'Escanea el QR de la mesa, selecciona sus platillos o divide en partes iguales, agrega propina y paga por QR CoDi o notificación al celular.',
-    icon: QrCode,
+      'Paga por platillo, divide un platillo compartido al centro entre varios o parte la cuenta total en partes iguales.',
+    icon: Layers,
   },
   {
-    step: 'Paso 03',
-    title: 'Semáforo actualizado al instante',
+    title: 'Mesas que rotan más rápido',
     description:
-      'Al autorizar en su app bancaria, pey envía el webhook firmado, se emite el comprobante y el panel del mesero cambia de estado sin recargar.',
-    icon: LayoutGrid,
-  },
-];
-
-const PRODUCTION_CAPABILITIES = [
-  {
-    title: 'API productiva de pey',
-    description:
-      'Cobros reales con QR CoDi descargable y notificación push al número celular.',
+      'Los comensales pagan al instante desde su celular con QR o notificación bancaria sin esperar al mesero ni la terminal.',
     icon: Zap,
   },
   {
-    title: 'Seguridad en cada cobro',
+    title: 'Control total para tu equipo',
     description:
-      'Montos calculados en servidor, validación criptográfica con Standard Webhooks e idempotencia ante reintentos.',
+      'Semáforo en tiempo real, bloqueo automático contra cobros duplicados, alertas al mesero y registro de efectivo en doble toque.',
     icon: ShieldCheck,
   },
+];
+
+const THREE_STEPS = [
   {
-    title: 'Control de concurrencia',
+    number: '01',
+    title: 'Sube la comanda',
     description:
-      'Bloqueo temporal de platillos en proceso para evitar cobros duplicados en la misma mesa.',
-    icon: Lock,
+      'Agrega platillos en un clic o escanea una foto del ticket desde el panel.',
+    icon: ReceiptText,
   },
   {
-    title: 'Operación completa',
+    number: '02',
+    title: 'Cada quien paga su parte',
     description:
-      'Alertas en vivo al mesero, cobro manual en efectivo con doble toque y cálculo real de ahorro en comisiones.',
-    icon: Layers,
+      'El comensal abre su mesa sin descargar apps, elige sus platillos, suma propina y autoriza desde su banco.',
+    icon: Smartphone,
+  },
+  {
+    number: '03',
+    title: 'Mesa cerrada en vivo',
+    description:
+      'Al confirmarse el pago vía CoDi y el API de pey, se genera el recibo y el tablero cambia a verde automáticamente.',
+    icon: LayoutGrid,
   },
 ];
 
@@ -118,15 +100,9 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6 min-h-[64px]">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-lg px-1 transition-transform duration-120 ease-out active:scale-[0.98] motion-reduce:active:scale-100"
+            className="inline-flex min-h-[44px] items-center rounded-lg px-1 font-heading text-lg font-bold tracking-tight text-[#09090B] transition-transform duration-120 ease-out active:scale-[0.98] motion-reduce:active:scale-100"
           >
-            <span
-              className="h-2 w-2 rounded-full bg-[#09090B] shrink-0"
-              aria-hidden="true"
-            />
-            <span className="font-heading text-lg font-bold tracking-tight text-[#09090B]">
-              BestoPay
-            </span>
+            BestoPay
           </Link>
 
           <nav
@@ -167,20 +143,20 @@ export default function HomePage() {
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="min-w-0 lg:col-span-7">
               <p className="text-xs font-medium uppercase tracking-wider text-[#71717A]">
-                Pagos en mesa para restaurantes en México
+                Cobro inteligente en mesa para restaurantes
               </p>
 
               <h1
                 id="hero-heading"
                 className="mt-3 font-heading text-4xl font-bold tracking-tight text-[#09090B] sm:text-5xl leading-[1.1]"
               >
-                Cobra cada mesa con CoDi al instante y con 0% de comisión
+                Divide y cobra cualquier mesa en segundos, sin esperar la terminal
               </h1>
 
               <p className="mt-5 max-w-xl text-base text-[#52525B] sm:text-lg leading-relaxed">
-                Digitaliza comandas con una fotografía, deja que cada comensal divida su
-                cuenta desde su celular y recibe la confirmación en vivo directo en tu
-                cuenta bancaria mediante el API de pey.
+                BestoPay convierte una foto de tu comanda en una cuenta interactiva en
+                la mesa. Cada comensal elige lo que consumió y liquida directo desde su
+                celular, mientras tu equipo ve cada mesa cerrarse en tiempo real.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -197,17 +173,17 @@ export default function HomePage() {
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#E4E4E7] bg-white px-5 py-3 text-sm font-medium text-[#09090B] transition-[background-color,transform] duration-120 ease-out active:scale-[0.98] motion-reduce:active:scale-100 [@media(hover:hover)]:hover:bg-[#F4F4F5]"
                 >
                   <LayoutGrid className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                  <span>Abrir panel de mesero</span>
+                  <span>Abrir panel de mesas</span>
                 </Link>
 
                 <a
                   href={GITHUB_REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-3 py-3 text-sm font-medium text-[#52525B] transition-[color,background-color,transform] duration-120 ease-out active:scale-[0.98] motion-reduce:active:scale-100 [@media(hover:hover)]:hover:bg-[#F4F4F5] [@media(hover:hover)]:hover:text-[#09090B]"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-3.5 py-3 text-sm font-medium text-[#52525B] transition-[color,background-color,transform] duration-120 ease-out active:scale-[0.98] motion-reduce:active:scale-100 [@media(hover:hover)]:hover:bg-[#F4F4F5] [@media(hover:hover)]:hover:text-[#09090B]"
                 >
                   <Github className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                  <span>Ver repositorio en GitHub</span>
+                  <span>GitHub</span>
                 </a>
               </div>
             </div>
@@ -216,10 +192,10 @@ export default function HomePage() {
               <div className="overflow-hidden rounded-xl border border-[#E4E4E7] bg-white">
                 <div className="border-b border-[#E4E4E7] px-5 py-4">
                   <h2 className="font-heading text-base font-semibold tracking-tight text-[#09090B]">
-                    Control de mesas en vivo
+                    Estado de mesas en vivo
                   </h2>
                   <p className="mt-1 text-xs text-[#52525B]">
-                    Actualización automática al confirmar el pago
+                    Sincronización instantánea con cada pago
                   </p>
                 </div>
 
@@ -250,7 +226,7 @@ export default function HomePage() {
 
                 <div className="border-t border-[#E4E4E7] bg-[#FAFAFA] px-5 py-3.5">
                   <p className="text-xs text-[#52525B]">
-                    Liquidación directa vía CoDi y pey sin terminales adicionales
+                    Ahorro acumulado hoy sin comisiones de terminal
                   </p>
                 </div>
               </div>
@@ -259,83 +235,24 @@ export default function HomePage() {
         </section>
 
         <section
-          aria-label="Métricas operativas"
-          className="border-y border-[#E4E4E7] bg-white"
-        >
-          <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-[#E4E4E7] px-4 sm:px-6 md:grid-cols-3 md:divide-x md:divide-y-0">
-            {METRICS.map((metric) => (
-              <div key={metric.value} className="py-6 md:px-6 md:first:pl-0 md:last:pr-0">
-                <p className="font-mono tabular-nums text-2xl font-bold tracking-tight text-[#09090B] sm:text-3xl">
-                  {metric.value}
-                </p>
-                <p className="mt-2 text-sm text-[#52525B] leading-relaxed">
-                  {metric.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="how-it-works-heading"
-          className="mx-auto max-w-6xl px-4 py-16 sm:px-6"
-        >
-          <div className="max-w-2xl">
-            <h2
-              id="how-it-works-heading"
-              className="font-heading text-2xl font-bold tracking-tight text-[#09090B] sm:text-3xl"
-            >
-              Cómo funciona
-            </h2>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {HOW_IT_WORKS_STEPS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <article
-                  key={item.step}
-                  className="rounded-xl border border-[#E4E4E7] bg-white p-6"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono tabular-nums text-xs font-semibold uppercase tracking-wider text-[#71717A]">
-                      {item.step}
-                    </span>
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F4F4F5] text-[#09090B]">
-                      <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                    </span>
-                  </div>
-                  <h3 className="mt-4 font-heading text-lg font-semibold tracking-tight text-[#09090B]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-[#52525B] leading-relaxed">
-                    {item.description}
-                  </p>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="production-heading"
+          aria-labelledby="why-bestopay-heading"
           className="mx-auto max-w-6xl px-4 pb-16 sm:px-6"
         >
           <div className="max-w-2xl">
             <h2
-              id="production-heading"
+              id="why-bestopay-heading"
               className="font-heading text-2xl font-bold tracking-tight text-[#09090B] sm:text-3xl"
             >
-              Construido para producción
+              Por qué BestoPay
             </h2>
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {PRODUCTION_CAPABILITIES.map((capability) => {
-              const Icon = capability.icon;
+            {WHY_BESTOPAY_ITEMS.map((item) => {
+              const Icon = item.icon;
               return (
                 <article
-                  key={capability.title}
+                  key={item.title}
                   className="rounded-xl border border-[#E4E4E7] bg-white p-6"
                 >
                   <div className="flex items-start gap-4">
@@ -344,13 +261,54 @@ export default function HomePage() {
                     </span>
                     <div className="min-w-0">
                       <h3 className="font-heading text-base font-semibold tracking-tight text-[#09090B]">
-                        {capability.title}
+                        {item.title}
                       </h3>
                       <p className="mt-1.5 text-sm text-[#52525B] leading-relaxed">
-                        {capability.description}
+                        {item.description}
                       </p>
                     </div>
                   </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="how-it-works-heading"
+          className="mx-auto max-w-6xl px-4 pb-16 sm:px-6"
+        >
+          <div className="max-w-2xl">
+            <h2
+              id="how-it-works-heading"
+              className="font-heading text-2xl font-bold tracking-tight text-[#09090B] sm:text-3xl"
+            >
+              Cómo funciona en 3 pasos
+            </h2>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {THREE_STEPS.map((step) => {
+              const Icon = step.icon;
+              return (
+                <article
+                  key={step.number}
+                  className="rounded-xl border border-[#E4E4E7] bg-white p-6"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono tabular-nums text-xs font-semibold uppercase tracking-wider text-[#71717A]">
+                      {step.number}
+                    </span>
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F4F4F5] text-[#09090B]">
+                      <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                    </span>
+                  </div>
+                  <h3 className="mt-4 font-heading text-lg font-semibold tracking-tight text-[#09090B]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-[#52525B] leading-relaxed">
+                    {step.description}
+                  </p>
                 </article>
               );
             })}
@@ -367,11 +325,11 @@ export default function HomePage() {
                 id="cta-heading"
                 className="font-heading text-2xl font-bold tracking-tight text-[#09090B] sm:text-3xl"
               >
-                Pruébalo ahora mismo en vivo
+                Explora BestoPay en producción
               </h2>
               <p className="mt-2 max-w-xl text-sm text-[#52525B] sm:text-base">
-                Explora la vista del comensal en Mesa 4 o abre el tablero operativo de
-                mesas en tiempo real.
+                Abre la cuenta de Mesa 4 como comensal o gestiona el semáforo completo
+                desde el panel de mesas.
               </p>
             </div>
 
@@ -389,7 +347,7 @@ export default function HomePage() {
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#E4E4E7] bg-white px-5 py-3 text-sm font-medium text-[#09090B] transition-[background-color,transform] duration-120 ease-out active:scale-[0.98] motion-reduce:active:scale-100 [@media(hover:hover)]:hover:bg-[#F4F4F5]"
               >
                 <LayoutGrid className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                <span>Abrir panel de mesero</span>
+                <span>Abrir panel de mesas</span>
               </Link>
 
               <a
@@ -399,7 +357,7 @@ export default function HomePage() {
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#E4E4E7] bg-[#F4F4F5] px-4 py-3 text-sm font-medium text-[#09090B] transition-[background-color,transform] duration-120 ease-out active:scale-[0.98] motion-reduce:active:scale-100 [@media(hover:hover)]:hover:bg-[#E4E4E7]"
               >
                 <Github className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                <span>GitHub</span>
+                <span>Ver código en GitHub</span>
               </a>
             </div>
           </div>
@@ -408,7 +366,7 @@ export default function HomePage() {
 
       <footer className="border-t border-[#E4E4E7] bg-[#FAFAFA]">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-4 py-6 text-xs text-[#71717A] sm:flex-row sm:items-center sm:px-6">
-          <p>BestoPay · Proyecto independiente integrado con CoDi mediante el API de pey</p>
+          <p>BestoPay · Pagos directos en mesa integrados con CoDi mediante el API de pey</p>
           <a
             href={GITHUB_REPO_URL}
             target="_blank"
