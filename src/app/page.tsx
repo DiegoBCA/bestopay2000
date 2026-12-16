@@ -12,7 +12,7 @@ import {
 
 import { Badge } from '@/components/ui';
 
-const GITHUB_REPO_URL = 'https://github.com/DiegoBCA/bestopay';
+const GITHUB_REPO_URL = 'https://github.com/DiegoBCA/bestopay2000';
 
 const DESKTOP_PREVIEW_ROWS = [
   {
@@ -544,7 +544,7 @@ export default function HomePage() {
             className="inline-flex min-h-[44px] items-center gap-1.5 font-medium text-[#52525B] transition-colors duration-120 [@media(hover:hover)]:hover:text-[#09090B]"
           >
             <Github className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-            <span>DiegoBCA/bestopay</span>
+            <span>DiegoBCA/bestopay2000</span>
           </a>
         </div>
       </footer>
