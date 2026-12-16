@@ -11,12 +11,19 @@
 .DS_Store
 *.pem
 *.tsbuildinfo
+tsconfig.tsbuildinfo
 next-env.d.ts
+
+# Media assets in root
+/*.mp4
+/*.jpeg
+/*.jpg
 
 # Vercel
 .vercel
 
 # Environment variables
 .env
+.env.local
 .env.*
 !.env.example
